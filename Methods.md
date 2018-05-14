@@ -1,10 +1,10 @@
 * `getOrder(tableNum)`
 
-Given a table number returns the order as a record.
+Given a table number returns a javascript object.
 
 * `submitOrder(order)`
 
-Given a javascript object, will send it to the main database
+Given a javascript object, will send it to the main database and return a status. Either "OK", "COOKIE EXPIRED", "INVALID", "UNAUTHORISED"
 
 * `editOrder(tableNum, item, change)`
 
