@@ -1,6 +1,6 @@
 * `getOrder(tableNum)`
 
-Given a table number (integer) returns a javascript object.
+Given a table number (integer) returns order (javascript object)
 
 * `submitOrder(order)`
 
