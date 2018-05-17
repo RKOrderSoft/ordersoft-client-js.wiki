@@ -4,7 +4,7 @@ Given a table number (integer) returns order (javascript object)
 
 * `submitOrder(order)`
 
-Given a javascript object, will send it to the main database and return a status. Either "OK", "COOKIE_EXPIRED", "INVALID", "UNAUTHORISED"
+Given a javascript object, will send it to the main database and return a status. Either "OK", "SESSION_EXPIRED", "INVALID", "UNAUTHORISED"
 
 * `editOrder(tableNum, item, change)`
 
