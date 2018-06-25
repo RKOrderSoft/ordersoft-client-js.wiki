@@ -2,7 +2,7 @@
 
 Initiates a test post request with the IP (string) given and checks whether it's an OrderSoft server. Returns status of request (string).
 
-* 'authenticate(username, password)`
+* `authenticate(username, password)`
 
 Given a username (string) and password (string) with attempt to authenticate with server. Returns status (string).
 
