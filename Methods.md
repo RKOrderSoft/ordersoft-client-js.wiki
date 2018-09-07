@@ -67,7 +67,7 @@ try {
 
 ```
 
-Other random code bits
+Other random code bits that may or may not work
 
 ```javascript
 setTimeout(() => {
@@ -90,7 +90,4 @@ setTimeout(() => {
 
 	})
 }, 1000);
-
-
-// henry this works, tested it, it returns an array of orders using the openOrders and getOrder methods
 ```
