@@ -34,7 +34,7 @@ Given optional parameters. Returns promise with response from the server with di
 
 
 
-Random testing example code:
+Example code creating a new constant and initialising.
 
 ```javascript
 
@@ -43,6 +43,33 @@ kitchen.init("localhost:8080").then(resp => {
 	console.log(resp);
 });
 
+```
+
+Example code that returns an array of orders using the openOrders and getOrder methods
+
+```javascript
+try {
+
+	orders = [];
+	var numOrders = 0;
+	kitchen.openOrders().then(resp => {
+		var orderIds = resp.openOrders;
+		numOrders = orderIds.length;
+		for (var i = 0; i < numOrders; i++) {
+			kitchen.getOrder("orderId", orderIds[i]).then(order => {
+				orders.push(order);
+			})
+		}
+	});
+} catch(err) {
+	console.log(err);
+}
+
+```
+
+Other random code bits
+
+```javascript
 setTimeout(() => {
 	kitchen.getOrder("orderId","f4Ke-Uu2D").then(resp => {
 		var order1 = resp.order;
@@ -66,22 +93,4 @@ setTimeout(() => {
 
 
 // henry this works, tested it, it returns an array of orders using the openOrders and getOrder methods
-
-try {
-
-	orders = [];
-	var numOrders = 0;
-	kitchen.openOrders().then(resp => {
-		var orderIds = resp.openOrders;
-		numOrders = orderIds.length;
-		for (var i = 0; i < numOrders; i++) {
-			kitchen.getOrder("orderId", orderIds[i]).then(order => {
-				orders.push(order);
-			})
-		}
-	});
-} catch(err) {
-	console.log(err);
-}
-
 ```
