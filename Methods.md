@@ -23,6 +23,11 @@ The below example retrieves the order by table number. Using the specified table
 getOrder("tableNumber", 4);
 ```
 
+The below example retrieves the order by order ID, using the specified order ID 0b0a71b0-ade5-11e8-aab7-cb661c6ee576.
+```javascript
+getOrder("orderId", "0b0a71b0-ade5-11e8-aab7-cb661c6ee576");
+```
+
 * `setOrder(order)`
 
 Given an order in JSON, will submit the order to the database. If the table number or order ID is not in the database, it will make a new order. If the table number or order ID is already in the database, it will update the order. Returns promise with response from the server.
