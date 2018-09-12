@@ -18,13 +18,18 @@ Returns promise. Response contains field openOrders, an array of orderIds (strin
 
 Given a reference (string, either "tableNumber" or "orderId"), will retrieve order corresponding with the tableNumber or orderId. Returns promise with response from the server.
 
+The below example retrieves the order by table number. Using the specified table number of 4.
+```javascript
+getOrder("tableNumber", 4);
+```
+
 * `setOrder(order)`
 
 Given an order in JSON, will submit the order to the database. If the table number or order ID is not in the database, it will make a new order. If the table number or order ID is already in the database, it will update the order. Returns promise with response from the server.
 
 * `markOrderMade(reference, referenceNum)`
 
-Given a reference (string, either "tableNumber" or "orderId"), will mark the order as made. Returnes promise with response from the server.
+Given a reference (string, either "tableNumber" or "orderId"), will mark the order as made. See getOrder example. Returnes promise with response from the server.
 
 * `getDishes(parameters)`
 
@@ -34,7 +39,7 @@ Given optional parameters. Returns promise with response from the server with di
 
 
 
-Example code creating a new constant and initialising.
+Random testing example code:
 
 ```javascript
 
@@ -43,33 +48,6 @@ kitchen.init("localhost:8080").then(resp => {
 	console.log(resp);
 });
 
-```
-
-Example code that returns an array of orders using the openOrders and getOrder methods
-
-```javascript
-try {
-
-	orders = [];
-	var numOrders = 0;
-	kitchen.openOrders().then(resp => {
-		var orderIds = resp.openOrders;
-		numOrders = orderIds.length;
-		for (var i = 0; i < numOrders; i++) {
-			kitchen.getOrder("orderId", orderIds[i]).then(order => {
-				orders.push(order);
-			})
-		}
-	});
-} catch(err) {
-	console.log(err);
-}
-
-```
-
-Other random code bits that may or may not work
-
-```javascript
 setTimeout(() => {
 	kitchen.getOrder("orderId","f4Ke-Uu2D").then(resp => {
 		var order1 = resp.order;
@@ -90,4 +68,25 @@ setTimeout(() => {
 
 	})
 }, 1000);
+
+
+// henry this works, tested it, it returns an array of orders using the openOrders and getOrder methods
+
+try {
+
+	orders = [];
+	var numOrders = 0;
+	kitchen.openOrders().then(resp => {
+		var orderIds = resp.openOrders;
+		numOrders = orderIds.length;
+		for (var i = 0; i < numOrders; i++) {
+			kitchen.getOrder("orderId", orderIds[i]).then(order => {
+				orders.push(order);
+			})
+		}
+	});
+} catch(err) {
+	console.log(err);
+}
+
 ```
